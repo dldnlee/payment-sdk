@@ -1,0 +1,114 @@
+{
+  "name": "payment-sdk",
+  "version": "1.0.0",
+  "description": "React hooks for Toss Payments and PayPal payment integration",
+  "keywords": [
+    "payment",
+    "toss",
+    "tosspayments",
+    "paypal",
+    "react",
+    "hooks",
+    "typescript"
+  ],
+  "homepage": "https://github.com/dldnlee/payment-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/dldnlee/payment-sdk/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dldnlee/payment-sdk.git"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "author": "Daniel Lee",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./toss": {
+      "import": {
+        "types": "./dist/toss/index.d.ts",
+        "default": "./dist/toss/index.js"
+      },
+      "require": {
+        "types": "./dist/toss/index.d.cts",
+        "default": "./dist/toss/index.cjs"
+      }
+    },
+    "./paypal": {
+      "import": {
+        "types": "./dist/paypal/index.d.ts",
+        "default": "./dist/paypal/index.js"
+      },
+      "require": {
+        "types": "./dist/paypal/index.d.cts",
+        "default": "./dist/paypal/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src --ext .ts,.tsx",
+    "lint:fix": "eslint src --ext .ts,.tsx --fix",
+    "format": "prettier --write \"src/**/*.{ts,tsx}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx}\"",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "prepublishOnly": "npm run lint && npm run typecheck && npm run test:run && npm run build",
+    "clean": "rm -rf dist"
+  },
+  "peerDependencies": {
+    "@paypal/react-paypal-js": "^8.0.0",
+    "@tosspayments/tosspayments-sdk": "^2.0.0",
+    "react": "^18.0.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@paypal/react-paypal-js": {
+      "optional": true
+    },
+    "@tosspayments/tosspayments-sdk": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@paypal/react-paypal-js": "^8.8.0",
+    "@testing-library/react": "^16.0.0",
+    "@tosspayments/tosspayments-sdk": "^2.5.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "@vitest/coverage-v8": "^2.0.0",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "happy-dom": "^15.0.0",
+    "prettier": "^3.4.0",
+    "react": "^18.3.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
